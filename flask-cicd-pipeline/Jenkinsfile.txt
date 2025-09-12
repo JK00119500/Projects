@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/your-username/flask-cicd-pipeline.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'pip install -r requirements.txt'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'python -m unittest discover'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh 'bash deploy.sh'
+            }
+        }
+    }
+}
